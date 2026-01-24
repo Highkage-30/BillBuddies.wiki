@@ -101,6 +101,5 @@ It is derived from `split_expense`, not manually edited.
 ---
 
 ## 🧾 ER Diagram Schema (DBML)
-
-<img width="1026" height="866" alt="Untitled" src="https://github.com/user-attachments/assets/4457ab55-d4bf-4485-b9d0-05bdef011180" />
+<img width="923" height="716" alt="image" src="https://github.com/user-attachments/assets/d5e01beb-7a8b-466e-aed3-6c9fef436341" />
 
