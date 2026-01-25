@@ -20,9 +20,7 @@ COMPLETE MEMBER API LIST
 4. GET     /api/v1/members
 5. GET     /api/v1/members/{memberId}
 
-============================================================
-GET APIs
-============================================================
+# GET APIs
 
 ------------------------------------------------------------
 1. Get Members of a Group
@@ -40,7 +38,7 @@ Path Parameters:
 - groupId (Long, required)
 
 Success Response: 200 OK
-
+```
 [
   {
     "memberId": 1,
@@ -51,14 +49,14 @@ Success Response: 200 OK
     "memberName": "BillBuddy"
   }
 ]
-
+```
 Error Response: 404 NOT FOUND
-
+```
 {
   "status": 404,
   "message": "Group not found for id: 10"
 }
-
+```
 ------------------------------------------------------------
 2. Get All Members (Global)
 ------------------------------------------------------------
@@ -75,7 +73,7 @@ Query Parameters (optional):
 - search : string
 
 Success Response: 200 OK
-
+```
 [
   {
     "memberId": 1,
@@ -86,7 +84,7 @@ Success Response: 200 OK
     "memberName": "Rohit"
   }
 ]
-
+```
 ------------------------------------------------------------
 3. Get Member Detail with Group-wise Net Statement
 ------------------------------------------------------------
@@ -103,7 +101,7 @@ Path Parameters:
 - memberId (Long, required)
 
 Success Response: 200 OK
-
+```
 {
   "memberId": 1,
   "memberName": "Arnav",
@@ -124,18 +122,15 @@ Success Response: 200 OK
     }
   ]
 }
-
+```
 Error Response: 404 NOT FOUND
-
+```
 {
   "status": 404,
   "message": "Member not found"
 }
-
-============================================================
-POST APIs
-============================================================
-
+```
+# POST APIs
 ------------------------------------------------------------
 4. Add Member to Group (Create or Map)
 ------------------------------------------------------------
@@ -155,44 +150,42 @@ Path Parameters:
 - groupId (Long, required)
 
 Request Body:
-
+```
 {
   "memberName": "Rohit"
 }
-
+```
 Success Response: 201 CREATED
-
+```
 {
   "memberId": 5,
   "memberName": "Rohit",
   "status": "CREATED_AND_MAPPED"
 }
-
+```
 Success Response: 200 OK
-
+```
 {
   "memberId": 3,
   "memberName": "Arnav",
   "status": "EXISTING_AND_MAPPED"
 }
-
+```
 Error Response: 409 CONFLICT
-
+```
 {
   "status": 409,
   "message": "Member already exists in group"
 }
-
+```
 Error Response: 404 NOT FOUND
-
+```
 {
   "status": 404,
   "message": "Group not found"
 }
-
-============================================================
-DELETE APIs
-============================================================
+```
+$ DELETE APIs
 
 ------------------------------------------------------------
 5. Remove Member from Group (Unmap)
@@ -215,19 +208,19 @@ Success Response: 204 NO CONTENT
 (No response body)
 
 Error Response: 400 BAD REQUEST
-
+```
 {
   "status": 400,
   "message": "Member not part of group"
 }
-
+```
 Error Response: 404 NOT FOUND
-
+```
 {
   "status": 404,
   "message": "Group or member not found"
 }
-
+```
 ============================================================
 DESIGN DECISIONS
 ============================================================
@@ -237,12 +230,3 @@ DESIGN DECISIONS
 - Global Member APIs are read-only
 - Member removal only unmaps from group
 - Left sidebar is static; APIs serve center content only
-
-============================================================
-NEXT STEPS
-============================================================
-
-- Implement POST Add Member API
-- Implement DELETE Member API
-- Add Swagger / OpenAPI annotations
-- Move to Expense APIs
