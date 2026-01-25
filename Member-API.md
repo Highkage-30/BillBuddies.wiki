@@ -221,12 +221,3 @@ Error Response: 404 NOT FOUND
   "message": "Group or member not found"
 }
 ```
-============================================================
-DESIGN DECISIONS
-============================================================
-
-- Members are created only via group context
-- No global Add Member API
-- Global Member APIs are read-only
-- Member removal only unmaps from group
-- Left sidebar is static; APIs serve center content only
